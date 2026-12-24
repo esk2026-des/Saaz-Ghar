@@ -1,0 +1,5 @@
+# Netlify publishes only the files the shop needs.
+# It builds from the "live" branch, so pushing to main does not publish.
+[build]
+  command = "mkdir -p dist && cp index.html shop3d.js songs.json favicon.ico favicon.svg apple-touch-icon.png dist/"
+  publish = "dist"
