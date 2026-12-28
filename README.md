@@ -4,10 +4,10 @@ A walk-in 3D shop of instruments to play, in one page. `index.html` is the page 
 
 ## Publish
 
-Netlify hosts this from the `live` branch. Work goes on `main`, which publishes nothing. To publish, merge `main` into `live` and push:
+Vercel hosts this from the `live` branch. Work goes on `main`, which publishes nothing. To publish, merge `main` into `live` and push:
 
 ```
 git switch live && git merge --no-ff main && git push && git switch main
 ```
 
-Each publish uses 15 of the 300 free monthly Netlify credits shared by all the sites, so save up small changes. While the repository is private, Netlify only builds a commit whose author it recognises, so make the merge commit as the repository's owner.
+Publishing costs nothing, up to 100 deployments a day on Vercel's free plan. While the repository is private, Vercel only deploys a commit whose author is the repository's owner, so make the merge commit as them. The build settings are in `vercel.json`. The old Netlify copy is frozen: `netlify.toml` skips every new build.

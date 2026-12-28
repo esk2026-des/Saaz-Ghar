@@ -1,5 +1,5 @@
-# Netlify publishes only the files the shop needs.
-# It builds from the "live" branch, so pushing to main does not publish.
+# The site moved to Vercel (see vercel.json). The old Netlify copy stays up as it was: "ignore" skips every new build, so pushes use no credits.
 [build]
+  ignore = "exit 0"
   command = "mkdir -p dist && cp index.html shop3d.js songs.json favicon.ico favicon.svg apple-touch-icon.png dist/"
   publish = "dist"
