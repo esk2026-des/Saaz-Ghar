@@ -1075,7 +1075,7 @@ const holeW=n=>{const v=holeN(n);return(v===0?'all holes open':v===6?'all six ho
 const leadEv=()=>A.lead||(A.lead=A.ev.map((e,i)=>({e,i,end:e.t+e.d+(e.hold||0)})).filter(o=>o.e.v===1&&o.e.notes.length));
 /* where a breath fits: in a rest, else after a held swar or before a new line, about every few seconds */
 function breaths(){if(A.br)return A.br;const L=leadEv(),b=new Set(),s=60/song().bpm,nl=new Set(A.mel.filter(n=>n.ln||n.sec).map(n=>n.t.toFixed(2))),bs=new Set(A.bars.map(b=>b.t.toFixed(2)));let from=L[0]?.e.t||0;
-  for(let i=1;i<L.length;i++){const p=L[i-1],e=L[i].e,k=e.t.toFixed(2),run=(p.end-from)*s,held=p.end-p.e.t;if(e.t-p.end>=.45&&run>=1.5||run>=3&&(nl.has(k)||held>=2)||run>=6&&bs.has(k)||run>=9&&held>=1){b.add(i);from=e.t}}return A.br=b}
+  for(let i=1;i<L.length;i++){const p=L[i-1],e=L[i].e,k=e.t.toFixed(2),run=(p.end-from)*s,held=p.end-p.e.t;if(e.t-p.end>=.45&&run>=3.2||run>=3&&(nl.has(k)||held>=2)||run>=6&&bs.has(k)||run>=9&&held>=1){b.add(i);from=e.t}}return A.br=b}
 function drawHoles(){const L=leadEv(),B=breaths();let o='',open=0,bar=-1;const num='<span class="hn" aria-hidden="true"><i></i>'+[1,2,3,4,5,6].map(i=>`<i>${i}</i>`).join('')+'</span>';
   L.forEach(({e,i,end},j)=>{const b=A.bars[e.bar],brk=B.has(j);if(e.bar!==bar){if(bar>=0)o+='</span>';const sec=A.bars.slice(bar+1,e.bar+1).findLast(q=>q.sec)?.sec;if(sec||!open){o+=(open?'</div></section>':'')+`<section>${sec?`<h3 class="sec">${E(sec)}</h3>`:''}<div class="hl">${num}`;open=1}bar=e.bar;if(brk)o+='<span class="br"><b>breathe</b></span>';o+=`<span class="hb2" data-r="${bar}">`}else if(brk)o+='<span class="br"><b>breathe</b></span>';
     const n=e.notes[0],h=Math.min(3,Math.round(end-e.t)-1),ly=A.mel.find(m=>Math.abs(m.t-e.t)<.01)?.ly;
